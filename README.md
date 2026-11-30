@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://debjitttt-ross.vercel.app/"><img src="./assets/link_portfolio.svg" width="24%" alt="Portfolio: debjitttt-ross.vercel.app"></a>
+  <a href="https:https://itzdebjijttt.vercel.app/"><img src="./assets/link_portfolio.svg" width="24%" alt="Portfolio: debjitttt-ross.vercel.app"></a>
   <a href="https://www.linkedin.com/in/debjit-das-6b0452327/"><img src="./assets/link_linkedin.svg" width="24%" alt="LinkedIn: debjit-das-6b0452327"></a>
   <a href="https://leetcode.com/u/debbjitttt/"><img src="./assets/link_leetcode.svg" width="24%" alt="LeetCode: debbjitttt"></a>
   <a href="mailto:debjitsince90908@gmail.com"><img src="./assets/link_email.svg" width="24%" alt="Email: debjitsince90908@gmail.com"></a>
