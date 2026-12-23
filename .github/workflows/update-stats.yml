@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Regenerate section cards & profile stats
@@ -36,5 +36,6 @@ jobs:
           git add assets/about.svg assets/building.svg assets/projects.svg assets/stack.svg assets/research.svg assets/stats.svg assets/dark_mode.svg assets/typing.svg assets/link_*.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore: update live profile stats"
+            git pull --rebase origin main
             git push
           fi
