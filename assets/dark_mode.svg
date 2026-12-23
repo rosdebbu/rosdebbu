@@ -184,7 +184,7 @@ text, tspan {white-space: pre;}
 <tspan x="550" y="430" class="cc">. </tspan>
 <tspan x="550" y="450">- GitHub Stats</tspan><tspan class="cc"> -------------------------------------------</tspan>
 <tspan x="550" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">57 (Owned 43)</tspan> | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">8</tspan>
-<tspan x="550" y="490" class="cc">. </tspan><tspan class="key">Commits (1y)</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">629</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">23</tspan>
-<tspan x="550" y="510" class="cc">. </tspan><tspan class="key">Contributions (1y)</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">796</tspan> ( <tspan class="addColor">7 PRs</tspan>, <tspan class="value">1 Issue</tspan> )
+<tspan x="550" y="490" class="cc">. </tspan><tspan class="key">Commits (1y)</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">632</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">23</tspan>
+<tspan x="550" y="510" class="cc">. </tspan><tspan class="key">Contributions (1y)</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">799</tspan> ( <tspan class="addColor">7 PRs</tspan>, <tspan class="value">1 Issue</tspan> )
 </text>
 </svg>
