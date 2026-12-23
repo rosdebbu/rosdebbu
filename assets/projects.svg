@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="294" viewBox="0 0 1150 294" font-size="16px" font-family="ConsolasFallback,Consolas,monospace" role="img" aria-label="selected.work">
+<style>
+@font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback';
+  font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }
+text, tspan { white-space: pre; fill: #c9d1d9; }
+.key { fill: #ffa657; } .val { fill: #a5d6ff; } .dim { fill: #616e7f; } .grn { fill: #3fb950; }
+.lg { font-size: 18px; } .b { font-weight: bold; }
+.cursor { fill: #a5d6ff; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: 0; } }</style>
+<rect x=".75" y=".75" width="1148.5" height="292.5" rx="15" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="30" y="44">selected.work</text><line x1="167" y1="39" x2="1120" y2="39" stroke="#616e7f" stroke-dasharray="2 5" stroke-linecap="round"/>
+<line x1="757" y1="70" x2="757" y2="266" stroke="#30363d"/><line x1="393" y1="70" x2="393" y2="266" stroke="#30363d"/><text x="30" y="84" class="dim">[01] 2D/3D WebGL CFD · OpenFOAM</text><text x="30" y="112" class="val lg b">OpenZess Studio &amp; FoamTwin</text><text x="30" y="144">Browser Navier-Stokes &amp; thermal</text><text x="30" y="169">simulators streaming Python</text><text x="30" y="194">solvers to Three.js/WebGL with</text><text x="30" y="219">ParaView export.</text><text x="30" y="260" class="key" font-size="14px">rosdebbu/openn_fOam -&gt;</text><text x="417" y="84" class="dim">[02] NASA Space Apps &#x27;26 Nominee</text><text x="417" y="112" class="val lg b">GeoHarmonix</text><text x="417" y="144">Harmonizing 26 years of NASA</text><text x="417" y="169">MODIS &amp; VIIRS FIRMS active-fire</text><text x="417" y="194">satellite data into an</text><text x="417" y="219">interactive calendar and globe.</text><text x="417" y="260" class="key" font-size="14px">rosdebbu/GeoHarmonix -&gt;</text><text x="781" y="84" class="dim">[03] Fintech (&lt;5ms) · Zenodo Paper</text><text x="781" y="112" class="val lg b">SatyaPay &amp; AgroTech ML</text><text x="781" y="144">Zero-latency local EMI cost</text><text x="781" y="169">detector Chrome extension, plus</text><text x="781" y="194">99.55% crop ML platform with</text><text x="781" y="219">published Zenodo dataset audit.</text><text x="781" y="260" class="key" font-size="14px">rosdebbu/SatyaPay -&gt;</text>
+</svg>

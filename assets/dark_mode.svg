@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1150px" height="672px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1150" height="672" viewBox="0 0 1150 672" font-size="16px" role="img" aria-label="Debjit (Ross) Das — Neofetch Profile Card">
 <style>
 @font-face {
 src: local('Consolas'), local('Consolas Bold');
@@ -162,29 +162,29 @@ text, tspan {white-space: pre;}
 <text x="15" y="654.0" font-size="7px" textLength="512" lengthAdjust="spacing"><tspan class="c9">,</tspan><tspan class="c8">,,</tspan><tspan class="c9">,</tspan><tspan class="c10">,</tspan><tspan class="c13">,</tspan><tspan class="c25">&quot;&quot;&quot;</tspan><tspan class="c13">,</tspan><tspan class="c10">:</tspan><tspan class="c9">::;;;</tspan><tspan class="c10">:</tspan><tspan class="c13">::::::;;</tspan><tspan class="c10">;;</tspan><tspan class="c9">I</tspan><tspan class="c8">III</tspan><tspan class="c9">I</tspan><tspan class="c10">;</tspan><tspan class="c13">;;</tspan><tspan class="c10">II</tspan><tspan class="c13">I</tspan><tspan class="c10">I</tspan><tspan class="c13">I</tspan><tspan class="c10">I</tspan><tspan class="c13">IIIIIIIIIII;IIIIIIIIIIIII</tspan><tspan class="c17">I</tspan><tspan class="c21">;</tspan><tspan class="c19">I</tspan><tspan class="c11">l</tspan><tspan class="c10">l</tspan><tspan class="c9">l</tspan><tspan class="c13">I</tspan><tspan class="c19">;</tspan><tspan class="c27">:</tspan><tspan class="c42">^</tspan><tspan class="c62">``</tspan><tspan class="c45">&#x27;</tspan><tspan class="c9">I</tspan><tspan class="c8">ll</tspan><tspan class="c9">I</tspan><tspan class="c13">;</tspan><tspan class="c36">,</tspan><tspan class="c25">:</tspan><tspan class="c9">l</tspan><tspan class="c13">;</tspan><tspan class="c36">,</tspan><tspan class="c27">,</tspan><tspan class="c42">^</tspan><tspan class="c61">`</tspan><tspan class="c37">&quot;</tspan><tspan class="c24">,,</tspan><tspan class="c37">^</tspan><tspan class="c24">,</tspan><tspan class="c8">;</tspan><tspan class="c3">I</tspan><tspan class="c9">;;</tspan><tspan class="c8">II</tspan><tspan class="c3">III;</tspan><tspan class="c13">:</tspan><tspan class="c38">&#x27;</tspan><tspan class="c62">.</tspan><tspan class="c60">.</tspan><tspan class="c61">.</tspan><tspan class="c63">.</tspan><tspan class="c62">.</tspan><tspan class="c44">&#x27;</tspan><tspan class="c41">^</tspan><tspan class="c44">&#x27;</tspan><tspan class="c47">&#x27;``</tspan><tspan class="c44">&#x27;</tspan><tspan class="c41">^</tspan><tspan class="c44">&#x27;</tspan><tspan class="c33">&quot;</tspan><tspan class="c16">,,</tspan><tspan class="c9">,</tspan><tspan class="c24">^</tspan></text>
 <text x="550" y="30" fill="#c9d1d9" transform="translate(0,66)">
 <tspan x="550" y="30">debjit@srmist</tspan><tspan class="cc"> --------------------------------------------</tspan>
-<tspan x="550" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">Linux (Ubuntu / Arch), Windows 11</tspan>
-<tspan x="550" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">B.Tech 2nd Year (Batch of &#x27;28)</tspan>
-<tspan x="550" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">SRM Institute of Science &amp; Tech</tspan>
-<tspan x="550" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Full Stack Dev &amp; GNN Researcher</tspan>
-<tspan x="550" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">VS Code, Neovim, Cursor</tspan>
-<tspan x="550" y="150" class="cc">. </tspan>
-<tspan x="550" y="170" class="cc">. </tspan><tspan class="key">Languages.Programming</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">TypeScript, Python, C++, Bash</tspan>
-<tspan x="550" y="190" class="cc">. </tspan><tspan class="key">Languages.Computer</tspan>:<tspan class="cc"> ..... </tspan><tspan class="value">HTML5, CSS3, SQL, JSON, LaTeX</tspan>
-<tspan x="550" y="210" class="cc">. </tspan><tspan class="key">Languages.Real</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">English, Bengali, Hindi</tspan>
+<tspan x="550" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Linux (Ubuntu / Arch), Windows 11</tspan>
+<tspan x="550" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">B.Tech 3rd Year (Batch of &#x27;28)</tspan>
+<tspan x="550" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">SRMIST, Kattankulathur (CGPA 8.5)</tspan>
+<tspan x="550" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Full-Stack, AI &amp; CFD Engineer</tspan>
+<tspan x="550" y="130" class="cc">. </tspan><tspan class="key">Status</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">Open to Internships</tspan>
+<tspan x="550" y="150" class="cc">. </tspan><tspan class="key">Awards</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">NASA Space Apps &#x27;26 Global Nominee</tspan>
+<tspan x="550" y="170" class="cc">. </tspan><tspan class="key">Languages.Code</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">TypeScript, Python, Rust, C++, Bash</tspan>
+<tspan x="550" y="190" class="cc">. </tspan><tspan class="key">Languages.Markup</tspan>:<tspan class="cc"> ........ </tspan><tspan class="value">HTML5, CSS3, SQL, GLSL, LaTeX</tspan>
+<tspan x="550" y="210" class="cc">. </tspan><tspan class="key">Languages.Real</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">English, Bengali, Hindi</tspan>
 <tspan x="550" y="230" class="cc">. </tspan>
-<tspan x="550" y="250" class="cc">. </tspan><tspan class="key">Frameworks.FullStack</tspan>:<tspan class="cc"> . </tspan><tspan class="value">React 19, Next.js, FastAPI, Node.js</tspan>
-<tspan x="550" y="270" class="cc">. </tspan><tspan class="key">Systems.Data &amp; Cloud</tspan>:<tspan class="cc"> . </tspan><tspan class="value">PostgreSQL, Neon, Docker, Prisma</tspan>
-<tspan x="550" y="290" class="cc">. </tspan><tspan class="key">Research.Focus</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">Graph Neural Networks, CFD</tspan>
+<tspan x="550" y="250" class="cc">. </tspan><tspan class="key">Frameworks.Web</tspan>:<tspan class="cc"> ...... </tspan><tspan class="value">React 19, Next.js, Vue 3, FastAPI</tspan>
+<tspan x="550" y="270" class="cc">. </tspan><tspan class="key">Systems.3D &amp; Cloud</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">Three.js, WebGL, Postgres, Docker</tspan>
+<tspan x="550" y="290" class="cc">. </tspan><tspan class="key">Research.Focus</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">CFD (OpenFOAM), GNNs, Applied ML</tspan>
 <tspan x="550" y="310">- Contact</tspan><tspan class="cc"> ------------------------------------------------</tspan>
-<tspan x="550" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">debjitsince90908@gmail.com</tspan>
-<tspan x="550" y="350" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">debjit-das-6b0452327</tspan>
-<tspan x="550" y="370" class="cc">. </tspan><tspan class="key">LeetCode</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">debbjitttt</tspan>
-<tspan x="550" y="390" class="cc">. </tspan><tspan class="key">Portfolio</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">debjitttt-ross.vercel.app</tspan>
-<tspan x="550" y="410" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ...................................... </tspan><tspan class="value">rosdebbu</tspan>
+<tspan x="550" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">debjitsince90908@gmail.com</tspan>
+<tspan x="550" y="350" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">debjit-das-6b0452327</tspan>
+<tspan x="550" y="370" class="cc">. </tspan><tspan class="key">LeetCode</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">debbjitttt</tspan>
+<tspan x="550" y="390" class="cc">. </tspan><tspan class="key">Portfolio</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">itzdebjijttt.vercel.app</tspan>
+<tspan x="550" y="410" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ....................................... </tspan><tspan class="value">rosdebbu</tspan>
 <tspan x="550" y="430" class="cc">. </tspan>
 <tspan x="550" y="450">- GitHub Stats</tspan><tspan class="cc"> -------------------------------------------</tspan>
-<tspan x="550" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">48</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">56</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">5</tspan>
-<tspan x="550" y="490" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">680+</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">9</tspan>
-<tspan x="550" y="510" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc">. </tspan><tspan class="value">184,320</tspan> ( <tspan class="addColor">212,450</tspan><tspan class="addColor">++</tspan>, <tspan class="delColor">28,130</tspan><tspan class="delColor">--</tspan> )
+<tspan x="550" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">57 (Owned 43)</tspan> | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">8</tspan>
+<tspan x="550" y="490" class="cc">. </tspan><tspan class="key">Commits (1y)</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">629</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">23</tspan>
+<tspan x="550" y="510" class="cc">. </tspan><tspan class="key">Contributions (1y)</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">796</tspan> ( <tspan class="addColor">7 PRs</tspan>, <tspan class="value">1 Issue</tspan> )
 </text>
 </svg>

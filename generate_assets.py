@@ -191,7 +191,11 @@ terminal_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="
   <text x="340" y="346" class="prompt">$ ./profile.sh --live <tspan class="cursor-blink">█</tspan></text>
 </svg>"""
 
-with open(r"assets\terminal.svg", "w", encoding="utf-8") as f:
+import os
+
+os.makedirs("assets", exist_ok=True)
+out_path = os.path.join("assets", "terminal.svg")
+with open(out_path, "w", encoding="utf-8") as f:
     f.write(terminal_svg)
 
-print("assets/terminal.svg successfully created!")
+print(f"{out_path} successfully created!")

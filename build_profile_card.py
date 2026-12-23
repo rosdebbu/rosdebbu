@@ -1,10 +1,22 @@
 import os
+import re
+import sys
 import html
+import json
 import colorsys
+import datetime
 import subprocess
+import urllib.error
+import urllib.request
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+try:
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+except ImportError:
+    np = None
+
+USER = "rosdebbu"
+PORTFOLIO = "itzdebjijttt.vercel.app"
 
 # -------------------------------------------------------------
 # Portrait: turn assets/profile.jpg into a coloured ASCII portrait
@@ -73,11 +85,103 @@ def load_portrait():
     return rows, cells
 
 
-ROWS, CELLS = load_portrait()
+ROWS, CELLS = None, None
+
+
+def ensure_portrait():
+    global ROWS, CELLS
+    if ROWS is None or CELLS is None:
+        if np is None:
+            raise RuntimeError("numpy and Pillow are required to rebuild the ASCII portrait.")
+        ROWS, CELLS = load_portrait()
+
+
+def academic_year():
+    """Compute current B.Tech year for Batch of '28 (started July 2024)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    yr = now.year - 2024 + (1 if now.month >= 7 else 0)
+    yr = max(1, min(4, yr))
+    suffix = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th"}[yr]
+    return f"B.Tech {suffix} Year (Batch of '28)"
+
+
+def _gh_headers():
+    h = {"User-Agent": "profile-card", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    return h
+
+
+def _gh_get(path):
+    req = urllib.request.Request(f"https://api.github.com/{path}", headers=_gh_headers())
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def fetch_stats():
+    """Fetch live GitHub stats (REST + GraphQL when token is set)."""
+    stats = {
+        "repos": 0,
+        "owned": 0,
+        "stars": 0,
+        "followers": 0,
+        "following": 0,
+        "commits": None,
+        "contributions": None,
+        "prs": None,
+        "issues": None,
+    }
+    user = _gh_get(f"users/{USER}")
+    stats["repos"] = user["public_repos"]
+    stats["followers"] = user["followers"]
+    stats["following"] = user["following"]
+
+    repos, page = [], 1
+    while True:
+        batch = _gh_get(f"users/{USER}/repos?per_page=100&page={page}")
+        if not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    stats["owned"] = sum(1 for r in repos if not r["fork"])
+    stats["stars"] = sum(r["stargazers_count"] for r in repos)
+
+    if os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"):
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            contributionsCollection {
+              contributionCalendar { totalContributions }
+              totalCommitContributions
+              totalPullRequestContributions
+              totalIssueContributions
+            }
+          }
+        }"""
+        payload = json.dumps({"query": query, "variables": {"login": USER}}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=payload,
+            headers={**_gh_headers(), "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                cc = json.load(r)["data"]["user"]["contributionsCollection"]
+            stats["contributions"] = cc["contributionCalendar"]["totalContributions"]
+            stats["commits"] = cc["totalCommitContributions"]
+            stats["prs"] = cc["totalPullRequestContributions"]
+            stats["issues"] = cc["totalIssueContributions"]
+        except (urllib.error.URLError, KeyError, TypeError):
+            pass
+    return stats
 
 
 def build_ascii(is_dark):
     """Coloured <text> rows plus the CSS classes that colour them."""
+    ensure_portrait()
     # per-cell colour tuned for the background
     colours = Image.new("RGB", (COLS, ROWS))
     dens = []
@@ -132,7 +236,92 @@ def build_ascii(is_dark):
     return css, "\n".join(lines)
 
 
-def create_svg(mode="dark"):
+def build_right_block(stats):
+    def build_kv(y, key, val, target_cols=58):
+        # Plain text: ". " (2) + key + ":" (1) + dots + val
+        used = 2 + len(key) + 1 + len(val)
+        dot_count = max(3, target_cols - used)
+        dots = " " + ("." * (dot_count - 2)) + " "
+        return (f'<tspan x="{RX}" y="{y}" class="cc">. </tspan>'
+                f'<tspan class="key">{html.escape(key)}</tspan>:'
+                f'<tspan class="cc">{dots}</tspan>'
+                f'<tspan class="value">{html.escape(val)}</tspan>')
+
+    def build_header(y, title, char="-", target_cols=58):
+        rem = target_cols - len(title) - 1
+        dashes = " " + (char * max(4, rem))
+        return f'<tspan x="{RX}" y="{y}">{html.escape(title)}</tspan><tspan class="cc">{dashes}</tspan>'
+
+    def build_pair(y, k1, v1, k2, v2, target_cols=58):
+        # Plain text: ". " (2) + k1 + ":" (1) + d1 + s1 + " | " (3) + k2 + ":" (1) + d2 + s2
+        s1, s2 = str(v1), str(v2)
+        left_used = 2 + len(k1) + 1 + len(s1)
+        right_used = len(k2) + 1 + len(s2)
+        avail = max(6, target_cols - left_used - right_used - 3)
+        p1 = max(3, avail // 2)
+        p2 = max(3, avail - p1)
+        d1 = " " + ("." * max(1, p1 - 2)) + " "
+        d2 = " " + ("." * max(1, p2 - 2)) + " "
+        return (f'<tspan x="{RX}" y="{y}" class="cc">. </tspan>'
+                f'<tspan class="key">{html.escape(k1)}</tspan>:<tspan class="cc">{d1}</tspan>'
+                f'<tspan class="value">{html.escape(s1)}</tspan> | '
+                f'<tspan class="key">{html.escape(k2)}</tspan>:<tspan class="cc">{d2}</tspan>'
+                f'<tspan class="value">{html.escape(s2)}</tspan>')
+
+    repos_line = build_pair(470, "Repos", f"{stats['repos']} (Owned {stats['owned']})", "Stars", stats["stars"])
+    if stats.get("commits") is not None:
+        row2 = build_pair(490, "Commits (1y)", f"{stats['commits']:,}", "Followers", stats["followers"])
+    else:
+        row2 = build_pair(490, "Followers", stats["followers"], "Following", stats["following"])
+
+    if stats.get("contributions") is not None:
+        total_c = f"{stats['contributions']:,}"
+        prs = stats.get("prs", 0)
+        issues = stats.get("issues", 0)
+        pr_label = "PR" if prs == 1 else "PRs"
+        issue_label = "Issue" if issues == 1 else "Issues"
+        tail_plain = f"{total_c} ( {prs} {pr_label}, {issues} {issue_label} )"
+        used = 2 + len("Contributions (1y)") + 1 + len(tail_plain)
+        dot_count = max(3, 58 - used)
+        dots = " " + ("." * (dot_count - 2)) + " "
+        row3 = (f'<tspan x="{RX}" y="510" class="cc">. </tspan>'
+                f'<tspan class="key">Contributions (1y)</tspan>:<tspan class="cc">{dots}</tspan>'
+                f'<tspan class="value">{total_c}</tspan> '
+                f'( <tspan class="addColor">{prs} {pr_label}</tspan>, <tspan class="value">{issues} {issue_label}</tspan> )')
+    else:
+        row3 = build_kv(510, "GitHub.Profile", f"github.com/{USER}")
+
+    right_tspans = [
+        build_header(30, "debjit@srmist", "-"),
+        build_kv(50, "OS", "Linux (Ubuntu / Arch), Windows 11"),
+        build_kv(70, "Uptime", academic_year()),
+        build_kv(90, "Host", "SRMIST, Kattankulathur (CGPA 8.5)"),
+        build_kv(110, "Kernel", "Full-Stack, AI & CFD Engineer"),
+        build_kv(130, "Status", "Open to Internships"),
+        build_kv(150, "Awards", "NASA Space Apps '26 Global Nominee"),
+        build_kv(170, "Languages.Code", "TypeScript, Python, Rust, C++, Bash"),
+        build_kv(190, "Languages.Markup", "HTML5, CSS3, SQL, GLSL, LaTeX"),
+        build_kv(210, "Languages.Real", "English, Bengali, Hindi"),
+        f'<tspan x="{RX}" y="230" class="cc">. </tspan>',
+        build_kv(250, "Frameworks.Web", "React 19, Next.js, Vue 3, FastAPI"),
+        build_kv(270, "Systems.3D & Cloud", "Three.js, WebGL, Postgres, Docker"),
+        build_kv(290, "Research.Focus", "CFD (OpenFOAM), GNNs, Applied ML"),
+        build_header(310, "- Contact", "-"),
+        build_kv(330, "Email", "debjitsince90908@gmail.com"),
+        build_kv(350, "LinkedIn", "debjit-das-6b0452327"),
+        build_kv(370, "LeetCode", "debbjitttt"),
+        build_kv(390, "Portfolio", PORTFOLIO),
+        build_kv(410, "GitHub", USER),
+        f'<tspan x="{RX}" y="430" class="cc">. </tspan>',
+        build_header(450, "- GitHub Stats", "-"),
+        repos_line,
+        row2,
+        row3,
+    ]
+    return "\n".join(right_tspans)
+
+
+def create_svg(mode="dark", stats=None):
     is_dark = (mode == "dark")
 
     bg_color = "#161b22" if is_dark else "#f6f8fa"
@@ -145,83 +334,10 @@ def create_svg(mode="dark"):
     del_color = "#f85149" if is_dark else "#cf222e"
 
     ascii_css, ascii_block = build_ascii(is_dark)
-
-    def build_kv(y, key, val, target_cols=58):
-        # Target total columns on right side = target_cols
-        # Structure: ". " (2) + key + ": " (2) + dots + val
-        # len = 2 + len(key) + 2 + len(dots) + len(val)
-        used = 2 + len(key) + 2 + len(val)
-        dot_count = max(3, target_cols - used)
-        dots = " " + ("." * (dot_count - 2)) + " "
-        safe_key = html.escape(key)
-        safe_val = html.escape(val)
-        return (f'<tspan x="550" y="{y}" class="cc">. </tspan>'
-                f'<tspan class="key">{safe_key}</tspan>:'
-                f'<tspan class="cc">{dots}</tspan>'
-                f'<tspan class="value">{safe_val}</tspan>')
-
-    def build_header(y, title, char="-", target_cols=58):
-        rem = target_cols - len(title) - 1
-        dashes = " " + (char * max(4, rem))
-        safe_title = html.escape(title)
-        return f'<tspan x="550" y="{y}">{safe_title}</tspan><tspan class="cc">{dashes}</tspan>'
-
-    right_tspans = [
-        # 0 (y=30)
-        build_header(30, "debjit@srmist", "-"),
-        # 1 (y=50)
-        build_kv(50, "OS", "Linux (Ubuntu / Arch), Windows 11"),
-        # 2 (y=70)
-        build_kv(70, "Uptime", "B.Tech 2nd Year (Batch of '28)"),
-        # 3 (y=90)
-        build_kv(90, "Host", "SRM Institute of Science & Tech"),
-        # 4 (y=110)
-        build_kv(110, "Kernel", "Full Stack Dev & GNN Researcher"),
-        # 5 (y=130)
-        build_kv(130, "IDE", "VS Code, Neovim, Cursor"),
-        # 6 (y=150)
-        '<tspan x="550" y="150" class="cc">. </tspan>',
-        # 7 (y=170)
-        build_kv(170, "Languages.Programming", "TypeScript, Python, C++, Bash"),
-        # 8 (y=190)
-        build_kv(190, "Languages.Computer", "HTML5, CSS3, SQL, JSON, LaTeX"),
-        # 9 (y=210)
-        build_kv(210, "Languages.Real", "English, Bengali, Hindi"),
-        # 10 (y=230)
-        '<tspan x="550" y="230" class="cc">. </tspan>',
-        # 11 (y=250)
-        build_kv(250, "Frameworks.FullStack", "React 19, Next.js, FastAPI, Node.js"),
-        # 12 (y=270)
-        build_kv(270, "Systems.Data & Cloud", "PostgreSQL, Neon, Docker, Prisma"),
-        # 13 (y=290)
-        build_kv(290, "Research.Focus", "Graph Neural Networks, CFD"),
-        # 14 (y=310)
-        build_header(310, "- Contact", "-"),
-        # 15 (y=330)
-        build_kv(330, "Email", "debjitsince90908@gmail.com"),
-        # 16 (y=350)
-        build_kv(350, "LinkedIn", "debjit-das-6b0452327"),
-        # 17 (y=370)
-        build_kv(370, "LeetCode", "debbjitttt"),
-        # 18 (y=390)
-        build_kv(390, "Portfolio", "debjitttt-ross.vercel.app"),
-        # 19 (y=410)
-        build_kv(410, "GitHub", "rosdebbu"),
-        # 20 (y=430)
-        '<tspan x="550" y="430" class="cc">. </tspan>',
-        # 21 (y=450)
-        build_header(450, "- GitHub Stats", "-"),
-        # 22 (y=470)
-        f'<tspan x="550" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">48</tspan> {{<tspan class="key">Contributed</tspan>: <tspan class="value">56</tspan>}} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">5</tspan>',
-        # 23 (y=490)
-        f'<tspan x="550" y="490" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">680+</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">9</tspan>',
-        # 24 (y=510)
-        f'<tspan x="550" y="510" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc">. </tspan><tspan class="value">184,320</tspan> ( <tspan class="addColor">212,450</tspan><tspan class="addColor">++</tspan>, <tspan class="delColor">28,130</tspan><tspan class="delColor">--</tspan> )'
-    ]
-    right_block = "\n".join(right_tspans)
+    right_block = build_right_block(stats or fetch_stats())
 
     svg = f"""<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="{CARD_W}px" height="{CARD_H}px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" font-size="16px" role="img" aria-label="Debjit (Ross) Das — Neofetch Profile Card">
 <style>
 @font-face {{
 src: local('Consolas'), local('Consolas Bold');
@@ -238,16 +354,49 @@ size-adjust: 109%;
 text, tspan {{white-space: pre;}}
 {ascii_css}
 </style>
-<rect width="{CARD_W}px" height="{CARD_H}px" fill="{bg_color}" stroke="{border_color}" stroke-width="1.5" rx="15"/>
+<rect width="{CARD_W}" height="{CARD_H}" fill="{bg_color}" stroke="{border_color}" stroke-width="1.5" rx="15"/>
 {ascii_block}
-<text x="550" y="30" fill="{text_color}" transform="translate(0,{(CARD_H - 540) // 2})">
+<text x="{RX}" y="30" fill="{text_color}" transform="translate(0,{(CARD_H - 540) // 2})">
 {right_block}
 </text>
 </svg>"""
     return svg
 
 
-TYPING_LINES = ["Full Stack Developer", "Systems & Data Science", "GNN Researcher", "Building & Shipping"]
+def update_stats_in_svg(path, stats):
+    """Update the info column and ensure viewBox on an existing dark_mode.svg without numpy/PIL."""
+    with open(path, "r", encoding="utf-8") as f:
+        svg = f.read()
+    # Ensure viewBox and responsive dimensions are present
+    svg = re.sub(
+        r'<svg xmlns="http://www\.w3\.org/2000/svg"[^>]*>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" '
+        f'width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" font-size="16px" '
+        f'role="img" aria-label="Debjit (Ross) Das — Neofetch Profile Card">',
+        svg,
+        count=1,
+    )
+    new_right = build_right_block(stats)
+    svg, count = re.subn(
+        r'(<text x="550" y="30" fill="[^"]*" transform="translate\(0,\d+\)">\n).*?(\n</text>)',
+        lambda m: f"{m.group(1)}{new_right}{m.group(2)}",
+        svg,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if count != 1:
+        raise RuntimeError("Could not locate info column <text> block in existing SVG.")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    print(f"{path} updated (stats-only)!")
+
+
+TYPING_LINES = [
+    "Full-Stack, AI & CFD Engineer",
+    "NASA Space Apps '26 Global Nominee",
+    "GNN & OpenFOAM Researcher",
+    "Building OpenZess & WebGL Tools",
+]
 
 
 def build_typing_svg():
@@ -300,24 +449,31 @@ def render_preview(svg_name, png_name):
     if not os.path.exists(edge_path):
         return
     cwd = os.getcwd()
-    svg_url = f'file:///{cwd}/assets/{svg_name}'.replace('\\', '/')
-    out_png = f'--screenshot={cwd}\\assets\\{png_name}'
+    svg_path = os.path.join(cwd, "assets", svg_name).replace("\\", "/")
+    out_path = os.path.join(cwd, "assets", png_name)
     profile = os.path.join(os.environ.get("TEMP", "."), "edge_preview_profile")
-    cmd = [edge_path, '--headless', '--disable-gpu', f'--user-data-dir={profile}', out_png,
-           '--window-size=1190,720', svg_url]
+    cmd = [edge_path, '--headless', '--disable-gpu', f'--user-data-dir={profile}',
+           f'--screenshot={out_path}', '--window-size=1190,720', f'file:///{svg_path}']
     subprocess.run(cmd, capture_output=True, text=True)
     print(f"assets/{png_name} generated!")
 
 
 def main():
     os.makedirs("assets", exist_ok=True)
+    stats = fetch_stats()
+    stats_only = "--stats-only" in sys.argv or np is None
 
-    for mode in ("dark",):  # one dark terminal card looks right on light and dark pages
-        with open(f"assets/{mode}_mode.svg", "w", encoding="utf-8") as f:
-            f.write(create_svg(mode))
-        print(f"assets/{mode}_mode.svg created!")
+    svg_path = os.path.join("assets", "dark_mode.svg")
+    if stats_only and os.path.exists(svg_path):
+        update_stats_in_svg(svg_path, stats)
+    else:
+        for mode in ("dark",):  # one dark terminal card looks right on light and dark pages
+            out = os.path.join("assets", f"{mode}_mode.svg")
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(create_svg(mode, stats))
+            print(f"{out} created!")
 
-    with open("assets/typing.svg", "w", encoding="utf-8") as f:
+    with open(os.path.join("assets", "typing.svg"), "w", encoding="utf-8") as f:
         f.write(build_typing_svg())
     print("assets/typing.svg created!")
 
