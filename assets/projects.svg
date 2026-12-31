@@ -1,13 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="294" viewBox="0 0 1150 294" font-size="16px" font-family="ConsolasFallback,Consolas,monospace" role="img" aria-label="selected.work">
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="328" viewBox="0 0 1150 328" role="img" aria-label="02 // Selected Engineering Work">
+<defs>
+  <linearGradient id="bg_projects" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b101b"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+  <linearGradient id="acc_projects" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22d3ee"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fbbf24"/>
+  </linearGradient>
+  <pattern id="grid_projects" width="28" height="28" patternUnits="userSpaceOnUse">
+    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94a3b8" stroke-opacity="0.055" stroke-width="1"/>
+  </pattern>
+  
+</defs>
 <style>
-@font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback';
-  font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }
-text, tspan { white-space: pre; fill: #c9d1d9; }
-.key { fill: #ffa657; } .val { fill: #a5d6ff; } .dim { fill: #616e7f; } .grn { fill: #3fb950; }
-.lg { font-size: 18px; } .b { font-weight: bold; }
-.cursor { fill: #a5d6ff; animation: blink 1s steps(2, start) infinite; }
-@keyframes blink { 50% { opacity: 0; } }</style>
-<rect x=".75" y=".75" width="1148.5" height="292.5" rx="15" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<text x="30" y="44">selected.work</text><line x1="167" y1="39" x2="1120" y2="39" stroke="#616e7f" stroke-dasharray="2 5" stroke-linecap="round"/>
-<line x1="757" y1="70" x2="757" y2="266" stroke="#30363d"/><line x1="393" y1="70" x2="393" y2="266" stroke="#30363d"/><text x="30" y="84" class="dim">[01] 2D/3D WebGL CFD · OpenFOAM</text><text x="30" y="112" class="val lg b">OpenZess Studio &amp; FoamTwin</text><text x="30" y="144">Browser Navier-Stokes &amp; thermal</text><text x="30" y="169">simulators streaming Python</text><text x="30" y="194">solvers to Three.js/WebGL with</text><text x="30" y="219">ParaView export.</text><text x="30" y="260" class="key" font-size="14px">rosdebbu/openn_fOam -&gt;</text><text x="417" y="84" class="dim">[02] NASA Space Apps &#x27;26 Nominee</text><text x="417" y="112" class="val lg b">GeoHarmonix</text><text x="417" y="144">Harmonizing 26 years of NASA</text><text x="417" y="169">MODIS &amp; VIIRS FIRMS active-fire</text><text x="417" y="194">satellite data into an</text><text x="417" y="219">interactive calendar and globe.</text><text x="417" y="260" class="key" font-size="14px">rosdebbu/GeoHarmonix -&gt;</text><text x="781" y="84" class="dim">[03] Fintech (&lt;5ms) · Zenodo Paper</text><text x="781" y="112" class="val lg b">SatyaPay &amp; AgroTech ML</text><text x="781" y="144">Zero-latency local EMI cost</text><text x="781" y="169">detector Chrome extension, plus</text><text x="781" y="194">99.55% crop ML platform with</text><text x="781" y="219">published Zenodo dataset audit.</text><text x="781" y="260" class="key" font-size="14px">rosdebbu/SatyaPay -&gt;</text>
+  .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Cascadia Mono', Menlo, monospace; }
+  .b { font-weight: 700; }
+  .sb { font-weight: 600; }
+  .txt { fill: #f1f5f9; }
+  .sub { fill: #94a3b8; }
+  .dim { fill: #64748b; }
+  .cyan { fill: #22d3ee; }
+  .violet { fill: #a78bfa; }
+  .amber { fill: #fbbf24; }
+  .green { fill: #34d399; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  
+  @keyframes mflow { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+  .mflow { animation: mflow 1.8s linear infinite; }
+</style>
+<rect x=".75" y=".75" width="1148.5" height="326.5" rx="16" fill="url(#bg_projects)" stroke="#1f2d45" stroke-width="1.5"/>
+<rect x="1" y="1" width="1148" height="326" rx="16" fill="url(#grid_projects)"/>
+<g stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.25" fill="none"><path d="M10,20 V10 H20"/><path d="M1130,10 H1140 V20"/><path d="M10,308 V318 H20"/><path d="M1130,318 H1140 V308"/></g>
+<text x="34" y="42" class="mono b" font-size="13px" letter-spacing="1.2"><tspan fill="#22d3ee">02</tspan><tspan fill="#64748b"> // </tspan><tspan fill="#f1f5f9">SELECTED ENGINEERING WORK</tspan></text><line x1="319" y1="38" x2="905" y2="38" stroke="#2d4063" stroke-dasharray="2 5" stroke-linecap="round"/><text x="1116" y="42" text-anchor="end" class="mono dim" font-size="12px">CLICK TO EXPLORE PORTFOLIO</text>
+  <rect x="34" y="66" width="349" height="238" rx="12" fill="#131b2c" stroke="#2d4063"/>
+  <rect x="54" y="67" width="54" height="3" rx="1.5" fill="#22d3ee"/>
+  <g transform="translate(309, 84)"><path d="M0,10 Q14,2 28,10 T56,10" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="12 10" class="mflow"/><path d="M0,18 Q14,26 28,18 T56,18" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="12 10" class="mflow"/></g>
+  <text x="54" y="98" class="mono" font-size="11px" fill="#22d3ee">[01] 2D/3D WebGL CFD · OpenFOAM</text>
+  <text x="54" y="128" class="sans b txt" font-size="17px">OpenZess Studio &amp; FoamTwin</text>
+  <line x1="54" y1="140" x2="363" y2="140" stroke="#1f2d45"/>
+  <text x="54" y="164" class="sans sub" font-size="13.5px">Browser Navier-Stokes &amp; thermal</text><text x="54" y="186" class="sans sub" font-size="13.5px">simulators streaming Python solvers</text><text x="54" y="208" class="sans sub" font-size="13.5px">to Three.js/WebGL with ParaView</text><text x="54" y="230" class="sans sub" font-size="13.5px">export.</text>
+  <text x="54" y="286" class="mono sb" font-size="12px" fill="#22d3ee">rosdebbu/openn_fOam -&gt;</text>
+  <rect x="401" y="66" width="349" height="238" rx="12" fill="#131b2c" stroke="#2d4063"/>
+  <rect x="421" y="67" width="54" height="3" rx="1.5" fill="#fbbf24"/>
+  <g transform="translate(675, 84)"><circle cx="28" cy="14" r="10" fill="none" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1.3"/><ellipse cx="28" cy="14" rx="18" ry="6" fill="none" stroke="#fbbf24" stroke-width="1.2" transform="rotate(-18 28 14)"/><circle cx="44" cy="9" r="2.6" fill="#22d3ee" class="pulse"/></g>
+  <text x="421" y="98" class="mono" font-size="11px" fill="#fbbf24">[02] NASA Space Apps &#x27;26 Nominee</text>
+  <text x="421" y="128" class="sans b txt" font-size="17px">GeoHarmonix</text>
+  <line x1="421" y1="140" x2="729" y2="140" stroke="#1f2d45"/>
+  <text x="421" y="164" class="sans sub" font-size="13.5px">Harmonizing 26 years of NASA MODIS &amp;</text><text x="421" y="186" class="sans sub" font-size="13.5px">VIIRS FIRMS active-fire satellite</text><text x="421" y="208" class="sans sub" font-size="13.5px">data into an interactive calendar</text><text x="421" y="230" class="sans sub" font-size="13.5px">and globe.</text>
+  <text x="421" y="286" class="mono sb" font-size="12px" fill="#fbbf24">rosdebbu/GeoHarmonix -&gt;</text>
+  <rect x="767" y="66" width="349" height="238" rx="12" fill="#131b2c" stroke="#2d4063"/>
+  <rect x="787" y="67" width="54" height="3" rx="1.5" fill="#a78bfa"/>
+  <g transform="translate(1042, 84)"><polyline points="2,14 14,14 20,5 26,23 32,10 38,14 54,14" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="5" r="2.5" fill="#34d399" class="pulse"/></g>
+  <text x="787" y="98" class="mono" font-size="11px" fill="#a78bfa">[03] Fintech (&lt;5ms) · Zenodo Paper</text>
+  <text x="787" y="128" class="sans b txt" font-size="17px">SatyaPay &amp; AgroTech ML</text>
+  <line x1="787" y1="140" x2="1096" y2="140" stroke="#1f2d45"/>
+  <text x="787" y="164" class="sans sub" font-size="13.5px">Zero-latency local EMI cost detector</text><text x="787" y="186" class="sans sub" font-size="13.5px">Chrome extension, plus 99.55% crop</text><text x="787" y="208" class="sans sub" font-size="13.5px">ML platform with published Zenodo</text><text x="787" y="230" class="sans sub" font-size="13.5px">audit.</text>
+  <text x="787" y="286" class="mono sb" font-size="12px" fill="#a78bfa">rosdebbu/SatyaPay -&gt;</text>
 </svg>

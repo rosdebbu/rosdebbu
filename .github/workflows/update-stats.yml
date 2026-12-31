@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/about.svg assets/building.svg assets/projects.svg assets/stack.svg assets/research.svg assets/stats.svg assets/dark_mode.svg assets/typing.svg assets/link_*.svg
+          git add assets/hero_cfd.svg assets/building.svg assets/projects.svg assets/stack.svg assets/research.svg assets/stats.svg assets/dark_mode.svg assets/typing.svg assets/link_*.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore: update live profile stats"
             git pull --rebase origin main

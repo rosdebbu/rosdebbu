@@ -324,20 +324,23 @@ def build_right_block(stats):
 def create_svg(mode="dark", stats=None):
     is_dark = (mode == "dark")
 
-    bg_color = "#161b22" if is_dark else "#f6f8fa"
-    border_color = "#30363d" if is_dark else "#d0d7de"
-    text_color = "#c9d1d9" if is_dark else "#24292f"
-    key_color = "#ffa657" if is_dark else "#cf222e"
-    val_color = "#a5d6ff" if is_dark else "#0969da"
-    dot_color = "#616e7f" if is_dark else "#8c959f"
-    add_color = "#3fb950" if is_dark else "#1a7f37"
-    del_color = "#f85149" if is_dark else "#cf222e"
+    bg_color = "#0b101b" if is_dark else "#f6f8fa"
+    border_color = "#1f2d45" if is_dark else "#d0d7de"
+    text_color = "#f1f5f9" if is_dark else "#24292f"
+    key_color = "#fbbf24" if is_dark else "#cf222e"
+    val_color = "#22d3ee" if is_dark else "#0969da"
+    dot_color = "#475569" if is_dark else "#8c959f"
+    add_color = "#34d399" if is_dark else "#1a7f37"
+    del_color = "#fb7185" if is_dark else "#cf222e"
 
     ascii_css, ascii_block = build_ascii(is_dark)
     right_block = build_right_block(stats or fetch_stats())
 
     svg = f"""<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" font-size="16px" role="img" aria-label="Debjit (Ross) Das — Neofetch Profile Card">
+<defs>
+<linearGradient id="bg_neo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b101b"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+</defs>
 <style>
 @font-face {{
 src: local('Consolas'), local('Consolas Bold');
@@ -354,7 +357,8 @@ size-adjust: 109%;
 text, tspan {{white-space: pre;}}
 {ascii_css}
 </style>
-<rect width="{CARD_W}" height="{CARD_H}" fill="{bg_color}" stroke="{border_color}" stroke-width="1.5" rx="15"/>
+<rect width="{CARD_W}" height="{CARD_H}" fill="url(#bg_neo)" stroke="{border_color}" stroke-width="1.5" rx="16"/>
+<g stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.25" fill="none"><path d="M10,20 V10 H20"/><path d="M1130,10 H1140 V20"/><path d="M10,652 V662 H20"/><path d="M1130,662 H1140 V652"/></g>
 {ascii_block}
 <text x="{RX}" y="30" fill="{text_color}" transform="translate(0,{(CARD_H - 540) // 2})">
 {right_block}
@@ -364,10 +368,9 @@ text, tspan {{white-space: pre;}}
 
 
 def update_stats_in_svg(path, stats):
-    """Update the info column and ensure viewBox on an existing dark_mode.svg without numpy/PIL."""
+    """Update the info column, palette, and viewBox on an existing dark_mode.svg without numpy/PIL."""
     with open(path, "r", encoding="utf-8") as f:
         svg = f.read()
-    # Ensure viewBox and responsive dimensions are present
     svg = re.sub(
         r'<svg xmlns="http://www\.w3\.org/2000/svg"[^>]*>',
         f'<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" '
@@ -376,10 +379,42 @@ def update_stats_in_svg(path, stats):
         svg,
         count=1,
     )
+    # Upgrade background & Aero-Telemetry palette cleanly (idempotent)
+    if 'id="bg_neo"' not in svg:
+        svg = svg.replace(
+            "<style>",
+            '<defs><linearGradient id="bg_neo" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0%" stop-color="#0b101b"/><stop offset="100%" stop-color="#111827"/>'
+            '</linearGradient></defs>\n<style>',
+            1,
+        )
+    for old, new in [
+        (".key {fill: #ffa657;}", ".key {fill: #fbbf24;}"),
+        (".value {fill: #a5d6ff;}", ".value {fill: #22d3ee;}"),
+        (".addColor {fill: #3fb950;}", ".addColor {fill: #34d399;}"),
+        (".delColor {fill: #f85149;}", ".delColor {fill: #fb7185;}"),
+        (".cc {fill: #616e7f;}", ".cc {fill: #475569;}"),
+    ]:
+        svg = svg.replace(old, new)
+    svg = re.sub(
+        r'<rect width="1150(?:px)?" height="672(?:px)?" fill="[^"]+" stroke="[^"]+" stroke-width="1\.5" rx="\d+"/>',
+        f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#bg_neo)" stroke="#1f2d45" stroke-width="1.5" rx="16"/>',
+        svg,
+        count=1,
+    )
+    if 'd="M10,20 V10 H20"' not in svg:
+        svg = svg.replace(
+            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#bg_neo)" stroke="#1f2d45" stroke-width="1.5" rx="16"/>',
+            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#bg_neo)" stroke="#1f2d45" stroke-width="1.5" rx="16"/>\n'
+            '<g stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.25" fill="none">'
+            '<path d="M10,20 V10 H20"/><path d="M1130,10 H1140 V20"/>'
+            '<path d="M10,652 V662 H20"/><path d="M1130,662 H1140 V652"/></g>',
+            1,
+        )
     new_right = build_right_block(stats)
     svg, count = re.subn(
         r'(<text x="550" y="30" fill="[^"]*" transform="translate\(0,\d+\)">\n).*?(\n</text>)',
-        lambda m: f"{m.group(1)}{new_right}{m.group(2)}",
+        lambda m: f'<text x="{RX}" y="30" fill="#f1f5f9" transform="translate(0,{(CARD_H - 540) // 2})">\n{new_right}{m.group(2)}',
         svg,
         count=1,
         flags=re.DOTALL,

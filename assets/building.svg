@@ -1,13 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="306" viewBox="0 0 1150 306" font-size="16px" font-family="ConsolasFallback,Consolas,monospace" role="img" aria-label="currently.building — OpenZess">
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="283" viewBox="0 0 1150 283" role="img" aria-label="01 // Flagship Mission — OpenZess">
+<defs>
+  <linearGradient id="bg_building" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b101b"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+  <linearGradient id="acc_building" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22d3ee"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fbbf24"/>
+  </linearGradient>
+  <pattern id="grid_building" width="28" height="28" patternUnits="userSpaceOnUse">
+    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94a3b8" stroke-opacity="0.055" stroke-width="1"/>
+  </pattern>
+  
+</defs>
 <style>
-@font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback';
-  font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }
-text, tspan { white-space: pre; fill: #c9d1d9; }
-.key { fill: #ffa657; } .val { fill: #a5d6ff; } .dim { fill: #616e7f; } .grn { fill: #3fb950; }
-.lg { font-size: 18px; } .b { font-weight: bold; }
-.cursor { fill: #a5d6ff; animation: blink 1s steps(2, start) infinite; }
-@keyframes blink { 50% { opacity: 0; } }</style>
-<rect x=".75" y=".75" width="1148.5" height="304.5" rx="15" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<text x="30" y="44">currently.building</text><line x1="215" y1="39" x2="1120" y2="39" stroke="#616e7f" stroke-dasharray="2 5" stroke-linecap="round"/>
-<text x="30" y="92" class="val b" font-size="28px">OpenZess</text><text x="1120" y="90" text-anchor="end"><tspan class="grn">● </tspan>250+ commits · 86 tests passing</text><text x="30" y="124" class="key lg">Open-Source AI Agent Workspace &amp; Live Telemetry Studio</text><text x="30" y="160" class="lg">An open-source AI agent workspace combining a React 19 web dashboard, terminal UI, and</text><text x="30" y="188" class="lg">FastAPI/Rust execution backend with real-time WebSocket telemetry, PostgreSQL persistence, Docker</text><text x="30" y="216" class="lg">Compose, CI with 86 passing tests, and VitePress docs.</text><rect x="30" y="250" width="107" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="44" cy="265" r="4.5" fill="#61dafb"/><text x="56" y="270" font-size="14px">React 19</text><rect x="147" y="250" width="124" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="161" cy="265" r="4.5" fill="#3178c6"/><text x="173" y="270" font-size="14px">TypeScript</text><rect x="281" y="250" width="90" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="295" cy="265" r="4.5" fill="#4b8bbe"/><text x="307" y="270" font-size="14px">Python</text><rect x="382" y="250" width="99" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="396" cy="265" r="4.5" fill="#05998b"/><text x="408" y="270" font-size="14px">FastAPI</text><rect x="490" y="250" width="74" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="504" cy="265" r="4.5" fill="#dea584"/><text x="516" y="270" font-size="14px">Rust</text><rect x="574" y="250" width="124" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="588" cy="265" r="4.5" fill="#5b8def"/><text x="600" y="270" font-size="14px">PostgreSQL</text><rect x="708" y="250" width="90" height="30" rx="8" fill="#21262d" stroke="#30363d"/><circle cx="722" cy="265" r="4.5" fill="#2496ed"/><text x="734" y="270" font-size="14px">Docker</text><text x="1120" y="270" text-anchor="end" class="dim">github.com/rosdebbu/openzess -&gt;</text>
+  .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Cascadia Mono', Menlo, monospace; }
+  .b { font-weight: 700; }
+  .sb { font-weight: 600; }
+  .txt { fill: #f1f5f9; }
+  .sub { fill: #94a3b8; }
+  .dim { fill: #64748b; }
+  .cyan { fill: #22d3ee; }
+  .violet { fill: #a78bfa; }
+  .amber { fill: #fbbf24; }
+  .green { fill: #34d399; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  
+  @keyframes waveRun { from { stroke-dashoffset: 180; } to { stroke-dashoffset: 0; } }
+  .wave { animation: waveRun 2.4s linear infinite; }
+</style>
+<rect x=".75" y=".75" width="1148.5" height="281.5" rx="16" fill="url(#bg_building)" stroke="#1f2d45" stroke-width="1.5"/>
+<rect x="1" y="1" width="1148" height="281" rx="16" fill="url(#grid_building)"/>
+<g stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.25" fill="none"><path d="M10,20 V10 H20"/><path d="M1130,10 H1140 V20"/><path d="M10,263 V273 H20"/><path d="M1130,273 H1140 V263"/></g>
+
+  <text x="34" y="42" class="mono b" font-size="13px" letter-spacing="1.2"><tspan fill="#22d3ee">01</tspan><tspan fill="#64748b"> // </tspan><tspan fill="#f1f5f9">FLAGSHIP MISSION</tspan></text><line x1="241" y1="38" x2="950" y2="38" stroke="#2d4063" stroke-dasharray="2 5" stroke-linecap="round"/><text x="1116" y="42" text-anchor="end" class="mono dim" font-size="12px">OPEN-SOURCE · ACTIVE</text>
+  <text x="34" y="92" class="sans b txt" font-size="30px">OpenZess</text>
+  <rect x="192" y="70" width="92" height="24" rx="12" fill="#182235" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="238" y="86" text-anchor="middle" class="mono sb" font-size="11.5px" fill="#fbbf24">★ 3 stars</text>
+
+  <!-- Live animated telemetry ECG waveform -->
+  <path d="M680,82 L712,82 L722,68 L732,94 L742,60 L752,90 L762,82 L794,82 L804,72 L814,88 L824,82 L860,82" fill="none" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M680,82 L712,82 L722,68 L732,94 L742,60 L752,90 L762,82 L794,82 L804,72 L814,88 L824,82 L860,82" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"
+        stroke-dasharray="48 132" class="wave"/>
+
+  <rect x="880" y="68" width="236" height="26" rx="13" fill="#182235" stroke="#34d399" stroke-opacity="0.45"/>
+  <circle cx="896" cy="81" r="4" fill="#34d399" class="pulse"/>
+  <text x="908" y="85" class="mono sb" font-size="11.5px" fill="#34d399">250+ COMMITS · 86 TESTS</text>
+
+  <text x="34" y="120" class="sans sb" font-size="16px" fill="#22d3ee">Open-Source AI Agent Workspace &amp; Live Telemetry Studio</text>
+  <text x="34" y="148" class="sans sub" font-size="15px">An open-source AI agent workspace combining a React 19 web dashboard, terminal UI, and FastAPI/Rust</text><text x="34" y="173" class="sans sub" font-size="15px">execution backend with real-time WebSocket telemetry, PostgreSQL persistence, Docker Compose</text><text x="34" y="198" class="sans sub" font-size="15px">orchestration, CI with 86 passing tests, and VitePress docs.</text>
+  <rect x="34" y="230" width="100" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="47" cy="244" r="4" fill="#61dafb"/><text x="58" y="248" class="mono txt" font-size="12.5px">React 19</text><rect x="143" y="230" width="116" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="156" cy="244" r="4" fill="#3178c6"/><text x="167" y="248" class="mono txt" font-size="12.5px">TypeScript</text><rect x="268" y="230" width="93" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="281" cy="244" r="4" fill="#05998b"/><text x="292" y="248" class="mono txt" font-size="12.5px">FastAPI</text><rect x="370" y="230" width="69" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="383" cy="244" r="4" fill="#dea584"/><text x="394" y="248" class="mono txt" font-size="12.5px">Rust</text><rect x="448" y="230" width="116" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="461" cy="244" r="4" fill="#fbbf24"/><text x="472" y="248" class="mono txt" font-size="12.5px">WebSockets</text><rect x="573" y="230" width="116" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="586" cy="244" r="4" fill="#60a5fa"/><text x="597" y="248" class="mono txt" font-size="12.5px">PostgreSQL</text><rect x="698" y="230" width="85" height="28" rx="8" fill="#182235" stroke="#2d4063"/><circle cx="711" cy="244" r="4" fill="#38bdf8"/><text x="722" y="248" class="mono txt" font-size="12.5px">Docker</text>
+  <text x="1116" y="248" text-anchor="end" class="mono" font-size="13px" fill="#22d3ee">github.com/rosdebbu/openzess -&gt;</text>
+
 </svg>
